@@ -13,3 +13,7 @@ ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "")
 FINNHUB_API_KEY = os.getenv("FINNHUB_API_KEY", "")
 
 MCP_SERVER_URL = os.getenv("MCP_SERVER_URL", "http://localhost:8000/mcp")
+
+# v1: single hardcoded user until auth (build step 5). Tools scope every
+# query to this auth.users uuid instead of taking a user_id parameter.
+DEV_USER_ID = os.getenv("DEV_USER_ID", "")
