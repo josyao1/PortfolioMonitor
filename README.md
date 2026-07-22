@@ -6,7 +6,9 @@ Claude-powered chat agent, plus a dashboard with charts. Multi-user, deployed
 publicly.
 
 See [`docs/PLAN.md`](docs/PLAN.md) for the full project plan, architecture, and
-build order, and `JOURNEY.md` (coming later) for design-decision writeups.
+build order, [`docs/GLOSSARY.md`](docs/GLOSSARY.md) for plain-language definitions
+of the finance/investing terms used throughout, and `JOURNEY.md` (coming later)
+for design-decision writeups.
 
 ## Structure
 

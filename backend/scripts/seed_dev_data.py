@@ -24,7 +24,7 @@ def main() -> None:
             "asset_class": "intl_equity",
         },
         {"ticker": "VRT", "name": "Vertiv Holdings Co Com Cl A", "asset_class": "us_equity"},
-        {"ticker": "CASH", "name": "Cash & Money Market", "asset_class": "cash"},
+        {"ticker": "CASH_USD", "name": "Cash & Money Market", "asset_class": "cash"},
     ]
     sb.table("securities").upsert(securities).execute()
 
@@ -51,9 +51,12 @@ def main() -> None:
         ("TSM", 3, 407.60, "2026-05-08"),
         # VRT - entirely pre-window (approximated)
         ("VRT", 1, 168.30, "2026-01-23"),
-        # CASH - synthetic lot for the money market sweep, no real
-        # "purchase date" so dated to seed time.
-        ("CASH", 2020.04, 1.00, "2026-07-19"),
+        # CASH_USD - synthetic lot for the money market sweep, no real
+        # "purchase date" so dated to seed time. Named CASH_USD (not the
+        # more obvious CASH) because CASH collides with a real NASDAQ
+        # ticker (Pathward Financial) — get_live_prices would price this
+        # position off a random stock instead of treating it as $1/unit.
+        ("CASH_USD", 2020.04, 1.00, "2026-07-19"),
     ]
     holdings = [
         {
