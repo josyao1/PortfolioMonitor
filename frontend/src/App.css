@@ -2,30 +2,39 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 24px;
-  border-bottom: 1px solid var(--border);
+  padding: 14px 24px;
+  background: #14181d;
+  border-bottom: 1px solid rgba(237, 234, 226, 0.1);
+  font-family: -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
 .navbar-title {
   font-weight: 600;
-  color: var(--text-h);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #edeae2;
 }
 
 .navbar-links {
   display: flex;
-  gap: 16px;
+  gap: 20px;
 }
 
 .navbar-links a {
-  color: var(--text);
+  color: #a6a296;
   text-decoration: none;
+  font-size: 13px;
+}
+
+.navbar-links a:hover {
+  color: #edeae2;
 }
 
 .navbar-links a.active {
-  color: var(--accent);
+  color: #d99a4e;
 }
 
 main {
-  padding: 24px;
-  text-align: left;
+  min-height: calc(100svh - 49px);
 }

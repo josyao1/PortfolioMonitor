@@ -47,6 +47,36 @@ def get_live_prices(tickers: list[str] | None = None) -> dict:
     if not tickers:
         return {"prices": [], "note": "No tickers to price — the user has no holdings yet."}
 
+    # SECTION 1B — cash equivalents don't have a real market price to fetch.
+    # Finnhub has no symbol for a money-market sweep, so any ticker classified
+    # as asset_class 'cash' in `securities` resolves to $1.00/unit directly —
+    # it never reaches the cache or Finnhub. Anything not found in `securities`
+    # (e.g. a hypothetical ticker Claude is pricing that we've never seeded)
+    # just falls through to the normal live-quote path below.
+    securities_rows = (
+        get_supabase()
+        .table("securities")
+        .select("ticker, asset_class")
+        .in_("ticker", tickers)
+        .execute()
+        .data
+    )
+    asset_class_by_ticker = {row["ticker"]: row["asset_class"] for row in securities_rows}
+
+    result: dict[str, dict] = {}
+    priceable_tickers: list[str] = []
+    for ticker in tickers:
+        if asset_class_by_ticker.get(ticker) == "cash":
+            result[ticker] = {
+                "ticker": ticker,
+                "price": 1.00,
+                "stale": False,
+                "age_seconds": 0,
+                "note": "Cash equivalents are priced at $1.00/unit; not fetched from Finnhub.",
+            }
+        else:
+            priceable_tickers.append(ticker)
+
     # SECTION 2 — check price_cache for each resolved ticker.
     # price_cache is SHARED across users (prices aren't user data),
     # keyed by ticker — not by user_id. Fresh = fetched_at within ~1 min.
@@ -59,16 +89,15 @@ def get_live_prices(tickers: list[str] | None = None) -> dict:
         get_supabase()
         .table("price_cache")
         .select("ticker, price, fetched_at")
-        .in_("ticker", tickers)
+        .in_("ticker", priceable_tickers)
         .execute()
         .data
     )
     cache_by_ticker = {row["ticker"]: row for row in cache_rows}
 
     now = datetime.now(timezone.utc)
-    result: dict[str, dict] = {}
     needs_fetch: list[str] = []
-    for ticker in tickers:
+    for ticker in priceable_tickers:
         cached = cache_by_ticker.get(ticker)
         if cached is None:
             needs_fetch.append(ticker)

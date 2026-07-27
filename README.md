@@ -7,8 +7,9 @@ publicly.
 
 See [`docs/PLAN.md`](docs/PLAN.md) for the full project plan, architecture, and
 build order, [`docs/GLOSSARY.md`](docs/GLOSSARY.md) for plain-language definitions
-of the finance/investing terms used throughout, and `JOURNEY.md` (coming later)
-for design-decision writeups.
+of the finance/investing terms used throughout, [`docs/MCP_TOOLS.md`](docs/MCP_TOOLS.md)
+for what each of the 8 MCP tools does and how they compose, and `JOURNEY.md`
+(coming later) for design-decision writeups.
 
 ## Structure
 

@@ -1,0 +1,537 @@
+/* Deliberately single-theme: modeled as a physical instrument casing
+   (brushed metal, amber gauge needles), not a page that adapts to viewer
+   preference — a barometer doesn't have a light mode. Scoped under
+   .instrument rather than :root since other surfaces (the Advice panel,
+   eventually) will want a different visual world entirely. */
+.instrument {
+  --bg: #14181d;
+  --panel: #1b222a;
+  --panel-raised: #212a33;
+  --line: rgba(237, 234, 226, 0.1);
+  --line-strong: rgba(237, 234, 226, 0.18);
+  --ink: #edeae2;
+  --ink-muted: #a6a296;
+  --ink-faint: #6b6e72;
+  --amber: #d99a4e;
+  --amber-dim: rgba(217, 154, 78, 0.35);
+  --good: #6fa98c;
+  --warn: #c1633d;
+
+  --display: 'Avenir Next', 'Century Gothic', 'Futura', 'Segoe UI', sans-serif;
+  --body-font: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'SF Mono', Menlo, Consolas, 'Roboto Mono', monospace;
+
+  background: repeating-linear-gradient(155deg, rgba(255, 255, 255, 0.012) 0 2px, transparent 2px 4px),
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--body-font);
+  -webkit-font-smoothing: antialiased;
+  min-height: calc(100svh - 49px);
+  padding: 24px;
+}
+
+.instrument ::selection {
+  background: var(--amber-dim);
+  color: var(--ink);
+}
+
+.instrument :focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.instrument .state-message {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink-faint);
+  padding: 40px 0;
+}
+
+.instrument .frame {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 4px 0 64px;
+}
+
+/* ---------- topbar ---------- */
+.instrument .topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+.instrument .wordmark {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.instrument .wordmark span {
+  color: var(--ink-faint);
+}
+
+.instrument .mode-switch {
+  display: inline-flex;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 3px;
+  background: var(--panel);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+.instrument .mode-switch button {
+  all: unset;
+  cursor: pointer;
+  padding: 7px 14px;
+  border-radius: 999px;
+  color: var(--ink-muted);
+}
+.instrument .mode-switch button.active {
+  background: var(--amber);
+  color: #17130b;
+  font-weight: 600;
+}
+.instrument .mode-switch button:hover:not(.active) {
+  color: var(--ink);
+}
+
+/* ---------- hero ---------- */
+.instrument .hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+.instrument .hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 0 0 10px;
+}
+.instrument .hero-value {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(40px, 7vw, 60px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: var(--ink);
+}
+.instrument .hero-value sup {
+  font-size: 0.4em;
+  color: var(--ink-faint);
+  margin-left: 6px;
+  font-weight: 400;
+}
+.instrument .hero-meta {
+  text-align: right;
+  max-width: 300px;
+}
+.instrument .hero-meta p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-faint);
+}
+
+/* ---------- section label ---------- */
+.instrument .section-label {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 16px;
+}
+.instrument .section-label .num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--amber);
+}
+.instrument .section-label h2 {
+  font-family: var(--display);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin: 0;
+  color: var(--ink);
+}
+.instrument .section-label .rule {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* ---------- gauges ---------- */
+.instrument .gauges {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.instrument .gauge-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 18px 16px 16px;
+  text-align: center;
+}
+.instrument .gauge-card .label {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+.instrument .gauge-svg {
+  width: 108px;
+  height: 68px;
+}
+.instrument .gauge-track {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.instrument .gauge-tick {
+  stroke: var(--ink-faint);
+  stroke-width: 1.5;
+}
+.instrument .gauge-needle {
+  stroke: var(--amber);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  transform-origin: 60px 62px;
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.instrument .gauge-pivot {
+  fill: var(--amber);
+}
+.instrument .gauge-readout {
+  margin-top: 4px;
+}
+.instrument .gauge-actual {
+  font-family: var(--mono);
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.instrument .gauge-target {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+.instrument .gauge-drift {
+  display: inline-block;
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+.instrument .gauge-drift.pos {
+  color: var(--warn);
+  background: rgba(193, 99, 61, 0.14);
+}
+.instrument .gauge-drift.neg {
+  color: var(--good);
+  background: rgba(111, 169, 140, 0.14);
+}
+
+.instrument .gauges-note {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+  margin: 0 0 40px;
+  line-height: 1.6;
+}
+
+/* ---------- holdings ---------- */
+.instrument .holdings {
+  margin-bottom: 40px;
+}
+.instrument table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.instrument thead th {
+  text-align: left;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-weight: 500;
+  padding: 0 10px 10px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.instrument thead th.num,
+.instrument tbody td.num {
+  text-align: right;
+}
+.instrument tbody td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13.5px;
+}
+.instrument tbody tr:hover {
+  background: rgba(237, 234, 226, 0.025);
+}
+.instrument tbody tr:last-child td {
+  border-bottom: none;
+}
+.instrument .ticker {
+  font-family: var(--mono);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.instrument .ticker-name {
+  display: block;
+  font-family: var(--body-font);
+  font-weight: 400;
+  font-size: 11px;
+  color: var(--ink-faint);
+  margin-top: 2px;
+}
+.instrument .pct-cell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.instrument .bar-track {
+  width: 72px;
+  height: 6px;
+  background: var(--line-strong);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.instrument .bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--amber);
+  border-radius: 3px;
+}
+
+.instrument .table-overflow {
+  overflow-x: auto;
+}
+
+/* ---------- chat: fab ---------- */
+.instrument .chat-fab {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--panel-raised);
+  border: 1.5px solid var(--amber);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  transition: transform 180ms ease, opacity 180ms ease;
+  z-index: 40;
+}
+.instrument .chat-fab:hover {
+  transform: translateY(-2px);
+}
+.instrument .chat-fab.is-hidden {
+  opacity: 0;
+  transform: scale(0.85);
+  pointer-events: none;
+}
+.instrument .chat-fab .fab-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--amber);
+  animation: instrument-fab-pulse 2.6s ease-out infinite;
+}
+@keyframes instrument-fab-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(217, 154, 78, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 11px rgba(217, 154, 78, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(217, 154, 78, 0);
+  }
+}
+
+/* ---------- chat: panel ---------- */
+.instrument .chat-panel {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: var(--chat-w, 360px);
+  height: var(--chat-h, 440px);
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform-origin: bottom right;
+  opacity: 0;
+  transform: scale(0.94) translateY(10px);
+  pointer-events: none;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+  z-index: 50;
+}
+.instrument .chat-panel.open {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.instrument .chat-resize-handle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  cursor: nwse-resize;
+  z-index: 2;
+}
+.instrument .chat-resize-handle::before {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid var(--ink-faint);
+  border-left: 2px solid var(--ink-faint);
+  opacity: 0.55;
+}
+.instrument .chat-header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 8px 12px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.instrument .chat-header .title {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.instrument .chat-close {
+  all: unset;
+  cursor: pointer;
+  color: var(--ink-faint);
+  font-size: 17px;
+  line-height: 1;
+  padding: 6px 8px;
+  border-radius: 4px;
+}
+.instrument .chat-close:hover {
+  color: var(--ink);
+  background: rgba(237, 234, 226, 0.06);
+}
+.instrument .chat-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.instrument .msg {
+  font-size: 13.5px;
+  line-height: 1.55;
+  max-width: 92%;
+}
+.instrument .msg .who {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 4px;
+}
+.instrument .msg.user {
+  align-self: flex-end;
+  text-align: right;
+  color: var(--ink);
+}
+.instrument .msg.assistant {
+  color: var(--ink-muted);
+}
+.instrument .msg.assistant strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.instrument .chat-input-row {
+  flex: 0 0 auto;
+  border-top: 1px solid var(--line);
+  padding: 10px 14px;
+}
+.instrument .chat-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.instrument .chat-input::placeholder {
+  color: var(--ink-faint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .instrument .gauge-needle {
+    transition: none;
+  }
+  .instrument .chat-fab,
+  .instrument .chat-fab .fab-dot,
+  .instrument .chat-panel {
+    transition: none;
+    animation: none;
+  }
+}
+
+.instrument footer {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--ink-faint);
+  letter-spacing: 0.03em;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 640px) {
+  .instrument .gauges {
+    grid-template-columns: 1fr;
+  }
+  .instrument .hero {
+    align-items: flex-start;
+  }
+  .instrument .hero-meta {
+    text-align: left;
+  }
+}
